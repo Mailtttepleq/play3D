@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>坠落的证词 · 约翰马杰斯</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="markers"></div>
+<div id="vignette"></div>
+
+<div id="startScreen">
+  <div class="sCard">
+    <div class="sKicker">ARG · DETECTIVE FILE 01</div>
+    <h1 id="startTitle"></h1>
+    <div id="startSub" class="sSub"></div>
+    <p id="startTag" class="sTag"></p>
+    <div id="chapters" class="chapters"></div>
+    <button id="startBtn" class="btn big">开始调查</button>
+    <p class="sNote">第一人称 3D 现场 · 2D 立绘 · 纯推理 · 无恐怖</p>
+  </div>
+</div>
+
+<div id="hud">
+  <div class="topbar">
+    <div class="brand"><span class="tag">CASE 01</span><span id="chapter" class="chapter"></span></div>
+    <div class="stats"><span>档案 <b id="clueCount">0 / 0</b></span><span>推论 <b id="dedCount">0 / 0</b></span><span>核心证物 <b id="progress">0 / 6</b></span></div>
+    <div class="tools"><button id="helpBtn">操作</button></div>
+  </div>
+  <div class="sceneTitle"><div id="title"></div><small id="subtitle"></small></div>
+  <div id="sceneIntro" class="sceneIntro"></div>
+  <div class="bottombar">
+    <button id="openBag" class="bt">档案 <kbd>Tab</kbd></button>
+    <button id="openBoard" class="bt">推理板 <kbd>Q</kbd></button>
+    <span id="controls" class="controls"></span>
+  </div>
+</div>
+
+<div id="dialog" class="dialog">
+  <div class="dHead"><div><span id="dName"></span><small id="dRole"></small></div></div>
+  <p id="dText"></p>
+  <button id="dNext" class="btn small">继续 →</button>
+</div>
+
+<div id="panel" class="panel">
+  <div class="pHead"><button id="tabBag">档案</button><button id="tabBoard">推理板</button><button id="panelClose">✕</button></div>
+  <div id="panelBody" class="pBody"></div>
+</div>
+
+<div id="puzzle" class="modal">
+  <h3 id="pzTitle"></h3>
+  <p id="pzHint" class="muted"></p>
+  <input id="pzInput" type="text" inputmode="numeric" maxlength="8" placeholder="输入密码">
+  <div id="pzMsg" class="err"></div>
+  <div class="row"><button id="pzGo" class="btn small">确认</button><button id="pzClose" class="btn small ghost">离开</button></div>
+</div>
+
+<div id="danger" class="modal danger">
+  <div class="dKicker">紧急</div>
+  <h3 id="dTitle"></h3>
+  <p id="dText"></p>
+  <button id="dAction" class="btn small"></button>
+</div>
+
+<div id="help" class="modal">
+  <h3>操作与规则</h3>
+  <p>W A S D 移动，按住鼠标左键拖动视角，点击场景中的光点或按 E 检视正前方的物件。Tab 打开档案，Q 打开推理板。</p>
+  <p>推理板里把两条互相矛盾的线索对照，会得出新推论。某些柜门和终端需要密码，密码藏在你已经读到的记录里。</p>
+  <p>登机后，依据档案里的记录及时处置异常，才能把证词带到香港。</p>
+  <button id="helpClose" class="btn small">明白</button>
+</div>
+
+<div id="ending" class="modal end">
+  <h2 id="endTitle"></h2>
+  <p id="endBody"></p>
+  <button id="endClose" class="btn small">收起</button>
+</div>
+
+<div id="failScreen" class="modal fail">
+  <div class="dKicker">CASE INTERRUPTED</div>
+  <h2 id="failTitle"></h2>
+  <p id="failBody"></p>
+  <button id="retryBtn" class="btn small">重新登机</button>
+</div>
+
+<div id="toast"></div>
+
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
